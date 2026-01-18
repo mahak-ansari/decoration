@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ✨</title>
+
+<style>
+/* ===== STAR SHOWER BACKGROUND ===== */
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at bottom, #0b1026, #020409);
+}
+
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 80px;
+    background: linear-gradient(transparent, white);
+    animation: fall linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes fall {
+    from { transform: translateY(-100px); }
+    to { transform: translateY(110vh); }
+}
+
+/* ===== CARDS ===== */
+.card {
+    width: 460px;
+    padding: 30px;
+    background: rgba(234,255,183,0.95);
+    border-radius: 18px;
+    text-align: center;
+    position: absolute;
+    display: none;
+    box-shadow: 0 0 40px rgba(255,107,203,.6);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.loading-page { display: block; background: white; font-size: 22px; }
+
+button {
+    margin-top: 22px;
+    padding: 12px 24px;
+    border: none;
+    background: #ff6bcb;
+    color: white;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(255,107,203,.7);
+}
+
+.poetry {
+    display: none;
+    margin-top: 18px;
+    font-style: italic;
+    color: #333;
+}
+
+/* ===== GLOWING CUBE ===== */
+.cube-page { background: transparent; box-shadow: none; }
+
+.scene {
+    width: 280px;
+    height: 280px;
+    margin: auto;
+    perspective: 900px;
+}
+
+.cube {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: rotateCube 20s infinite ease-in-out;
+}
+
+.face {
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 16px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 40px rgba(255,182,255,.9);
+    border: 2px solid rgba(255,255,255,.5);
+}
+
+.front  { transform: rotateY(0deg) translateZ(140px); }
+.back   { transform: rotateY(180deg) translateZ(140px); }
+.right  { transform: rotateY(90deg) translateZ(140px); }
+.left   { transform: rotateY(-90deg) translateZ(140px); }
+.top    { transform: rotateX(90deg) translateZ(140px); }
+.bottom { transform: rotateX(-90deg) translateZ(140px); }
+
+@keyframes rotateCube {
+    0%   { transform: rotateX(0deg) rotateY(0deg); }
+    20%  { transform: rotateY(90deg); }
+    40%  { transform: rotateY(180deg); }
+    60%  { transform: rotateY(270deg); }
+    80%  { transform: rotateX(90deg); }
+    100% { transform: rotateX(360deg) rotateY(360deg); }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<div class="card loading-page">
+    Preparing something special for someone very special…
+</div>
+
+<div class="card countdown-page"><h1 id="countdown"></h1></div>
+
+<div class="card unlock-page">
+    <h1>It’s time ❤️</h1>
+    <button id="unlock">Unlock</button>
+</div>
+
+<div class="card birthday-page">
+    <h1>A Letter Just for You</h1>
+    <div id="typing"></div>
+    <img 
+  id="cakeImage" 
+  src="https://superbwishes.com/wp-content/uploads/2022/08/Happy-Birthday-GIFs-4-811x1024.gif" 
+  alt="Birthday Cake"
+  style="
+    display:none;
+    width:260px;
+    margin:20px auto;
+    animation: fadeIn 2s ease forwards;
+  "
+>
+
+    <button id="toPoem" style="display:none;">Read More ❤️</button>
+</div>
+
+<div class="card letter-page">
+    <h1>From My Heart</h1>
+
+    <div class="poetry">
+        ❤️ You didn’t just enter my life — you slowly became the place where my heart feels safe.
+    </div>
+    <div class="poetry">
+        ❤️ In a world full of noise, your presence feels like peace I never knew I needed.
+    </div>
+    <div class="poetry">
+        ❤️ If love had a face, it would look like the way you care without trying.
+    </div>
+
+    <button id="finalBtn" style="display:none;">One Last Surprise ✨</button>
+</div>
+
+<div class="card cube-page">
+    <h1 style="color:white;">Forever Us 💫</h1>
+    <div class="scene">
+        <div class="cube">
+            <div class="face front" style="background-image:url('https://wallpapercave.com/wp/wp5434948.jpg')"></div>
+            <div class="face back" style="background-image:url('https://wallpaperaccess.com/full/6137618.jpg')"></div>
+            <div class="face right" style="background-image:url('https://play-lh.googleusercontent.com/DkWrI-xRMWbH65NLkh7M_-tvsksHZRROgzUh4eJWWaV2se0TcwZv4fmYFBzIdhSVsoM')"></div>
+            <div class="face left" style="background-image:url('https://th.bing.com/th/id/OIP.PDf5truTWbgiiGsKTOBlKgHaEo?w=267&h=180&c=7&r=0&o=7&pid=1.7&rm=3')"></div>
+            <div class="face top" style="background-image:url('https://th.bing.com/th/id/OIP.DRkJ9mpDIcqibyWjOtlPTQHaNK?w=115&h=180&c=7&r=0&o=7&pid=1.7&rm=3')"></div>
+            <div class="face bottom" style="background-image:url('https://tse1.explicit.bing.net/th/id/OIP.eHNyWEvJm_NfOocAbiMRMwHaNL?pid=ImgDet&w=187&h=334&c=7&o=7&rm=3')"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* STAR SHOWER */
+const stars = document.querySelector('.stars');
+for(let i=0;i<80;i++){
+    const s=document.createElement('div');
+    s.className='star';
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=2+Math.random()*3+'s';
+    s.style.animationDelay=Math.random()*5+'s';
+    stars.appendChild(s);
+}
+
+/* PAGE FLOW */
+const cards=document.querySelectorAll('.card');
+const loading=cards[0],countdownPage=cards[1],unlockPage=cards[2],
+birthdayPage=cards[3],letterPage=cards[4],cubePage=cards[5];
+
+setTimeout(()=>{
+    loading.style.display='none';
+    countdownPage.style.display='block';
+    let c=3;
+    const t=setInterval(()=>{
+        document.getElementById('countdown').innerText=c--;
+        if(c<0){
+            clearInterval(t);
+            countdownPage.style.display='none';
+            unlockPage.style.display='block';
+        }
+    },1000);
+},2000);
+
+document.getElementById('unlock').onclick=()=>{
+    unlockPage.style.display='none';
+    birthdayPage.style.display='block';
+    typeText();
+};
+
+const text=[
+"Your presence feels like warmth on the coldest days.",
+"You have a way of making ordinary moments unforgettable.",
+"This letter exists because you matter more than you know."
+];
+
+let i=0,j=0,output='';
+function typeText(){
+    if(i<text.length){
+        if(j<text[i].length){
+            output+=text[i][j++];
+            document.getElementById('typing').innerHTML=output;
+            setTimeout(typeText,45);
+        }else{
+            output+="<br><br>";
+            j=0;i++;
+            setTimeout(typeText,600);
+        }
+    }else{
+       const cake = document.getElementById('cakeImage');
+
+cake.style.display = "block";
+
+setTimeout(() => {
+    document.getElementById('toPoem').style.display = 'inline-block';
+}, 2200);
+
+    }
+}
+
+document.getElementById('toPoem').onclick=()=>{
+    birthdayPage.style.display='none';
+    letterPage.style.display='block';
+};
+
+const poems=document.querySelectorAll('.poetry');
+let p=0;
+letterPage.onclick=()=>{
+    if(p<poems.length){
+        poems[p++].style.display='block';
+        if(p===poems.length)
+            document.getElementById('finalBtn').style.display='inline-block';
+    }
+};
+
+document.getElementById('finalBtn').onclick=()=>{
+    letterPage.style.display='none';
+    cubePage.style.display='block';
+};
+</script>
+
+</body>
+</html>

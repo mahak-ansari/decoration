@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Glowing Heart Fill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  height:100vh;
+  background:#0c1235;
+  transition:background 5s linear;
+  font-family:"Segoe UI",sans-serif;
+}
+
+/* ❤️ Heart */
+.heart{
+  position:absolute;
+  width:14px;
+  height:14px;
+  transform:rotate(-45deg);
+  opacity:0;
+  transition:all 2s ease;
+  filter:drop-shadow(0 0 8px rgba(255,120,150,.7));
+  animation:glow 2s ease-in-out infinite alternate;
+}
+@keyframes glow{
+  0%{filter:drop-shadow(0 0 8px rgba(255,120,150,.7));transform:rotate(-45deg) scale(1);}
+  100%{filter:drop-shadow(0 0 15px rgba(255,180,200,.9));transform:rotate(-45deg) scale(1.1);}
+}
+.heart::before,.heart::after{
+  content:"";
+  position:absolute;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+}
+.heart::before{top:-7px;}
+.heart::after{left:7px;}
+.red{background:#e63946;}
+.red::before,.red::after{background:#e63946;}
+.pink{background:#ff6fae;}
+.pink::before,.pink::after{background:#ff6fae;}
+.orange{background:#ff9f1c;}
+.orange::before,.orange::after{background:#ff9f1c;}
+.yellow{background:#ffd166;}
+.yellow::before,.yellow::after{background:#ffd166;}
+
+/* 🎈 Balloons */
+.balloon{
+  position:absolute;
+  width:100px;
+  height:120px;
+  border-radius:50%;
+  right:8%;
+  animation:float 4s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 15px rgba(255,200,200,.6));
+}
+.balloon::after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:40px;
+  bottom:-40px;
+  left:50%;
+  background:#fff;
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  100%{transform:translateY(-20px);}
+}
+.balloon.red{background:radial-gradient(circle at 30% 30%,#ffd6d6,#e63946);}
+.balloon.pink{background:radial-gradient(circle at 30% 30%,#ffe0ef,#ff6fae);}
+.balloon.orange{background:radial-gradient(circle at 30% 30%,#fff0d6,#ff9f1c);}
+
+/* ✍️ Poetry Text */
+.poem{
+  position:absolute;
+  left:10%;
+  top:20%;
+  font-size:28px;
+  line-height:1.6;
+}
+.poem p{
+  opacity:0;
+  transform:translateY(20px);
+  transition:all 1.5s ease;
+}
+.poem p.show{
+  opacity:1;
+  transform:translateY(0);
+}
+.l1{color:#ffd166;}
+.l2{color:#ff9f1c;}
+.l3{color:#ff6fae;}
+.l4{color:#a0c4ff;}
+.l5{color:#e63946;}
+.l6{color:#f1faee;}
+.underline{border-bottom:2px solid currentColor;display:inline-block;}
+</style>
+</head>
+<body>
+
+<!-- 🎈 Balloons (slightly away from heart) -->
+<div class="balloon red" style="bottom:220px;"></div>
+<div class="balloon pink" style="bottom:320px;"></div>
+<div class="balloon orange" style="bottom:400px;"></div>
+
+<!-- ✍️ Poetry Text -->
+<div class="poem">
+  <p class="l1 underline">THE WORLD JUST GOT LUCKIER SINCE</p>
+  <p class="l2">happy birthday</p>
+  <p class="l3">my beautiful 🥰</p>
+  <p class="l4">I'll give you</p>
+  <p class="l5">all the love ❤️</p>
+  <p class="l6">in the world</p>
+</div>
+
+<script>
+const colors=["red","pink","orange","yellow"];
+const hearts=[];
+const total=500; // more hearts to fill fully
+const centerX=window.innerWidth*0.75;
+const centerY=window.innerHeight*0.5;
+
+// Heart shape parametric
+function heartPoint(t,s){
+  return {
+    x:centerX + s*16*Math.pow(Math.sin(t),3),
+    y:centerY - s*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))
+  };
+}
+
+// Spawn hearts on left
+let i=0;
+const spawn=setInterval(()=>{
+  if(i>=total){clearInterval(spawn);moveHearts();return;}
+  const h=document.createElement("div");
+  const c=colors[Math.floor(Math.random()*colors.length)];
+  h.className="heart "+c;
+  h.style.left="-40px";
+  h.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.style.opacity=1,50);
+  hearts.push(h);
+  i++;
+},15);
+
+// Move hearts toward heart shape
+function moveHearts(){
+  hearts.forEach((h,i)=>{
+    const t=Math.PI - (i/total)*2*Math.PI; // angle along heart
+    const p=heartPoint(t,12 + Math.random()*4);
+    const startX=parseFloat(h.style.left);
+    const startY=parseFloat(h.style.top);
+    const endX=p.x;
+    const endY=p.y;
+    const duration=5000 + Math.random()*3000;
+    const startTime=performance.now();
+
+    function animate(time){
+      const t=(time-startTime)/duration;
+      if(t>=1){
+        h.style.left=endX+"px";
+        h.style.top=endY+"px";
+        h.style.opacity=1;
+        return;
+      }
+      h.style.left=startX + (endX-startX)*t + "px";
+      h.style.top=startY + (endY-startY)*t + "px";
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  });
+  setTimeout(showText,7000);
+}
+
+// Show poem line by line
+function showText(){
+  document.querySelectorAll(".poem p").forEach((p,i)=>{
+    setTimeout(()=>p.classList.add("show"),i*1200);
+  });
+}
+
+// Background color change
+const bg=["#0c1235","#2b1055","#1b4332","#3a0f2e"];
+let b=0;
+setInterval(()=>{document.body.style.background=bg[b++%bg.length];},5000);
+</script>
+</body>
+</html>

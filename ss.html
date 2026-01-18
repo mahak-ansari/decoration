@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Heart Made of Hearts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+
+body{
+  height:100vh;
+  background:#050b2e;
+  overflow:hidden;
+}
+
+/* 🌙 Background stars */
+.star{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:white;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* ❤️ Small hearts */
+.heart{
+  position:absolute;
+  font-size:14px;
+  opacity:0;
+  transition: all 2.5s ease;
+}
+
+/* 📝 Text */
+.text{
+  position:absolute;
+  width:100%;
+  text-align:center;
+  color:white;
+  opacity:0;
+  transition: opacity 2s ease;
+}
+
+#title{
+  top:20%;
+  font-size:18px;
+  letter-spacing:2px;
+}
+
+#counter{
+  bottom:18%;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="title" class="text">THE WORLD JUST GOT LUCKIER SINCE</div>
+<div id="counter" class="text">Days <b>7422</b> &nbsp; Hours <b>15</b> &nbsp; Minutes <b>10</b></div>
+
+<script>
+/* ⭐ Stars */
+for(let i=0;i<25;i++){
+  let s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"vw";
+  s.style.top=Math.random()*100+"vh";
+  document.body.appendChild(s);
+}
+
+/* ❤️ Heart logic */
+const hearts=[];
+const centerX=window.innerWidth/2;
+const centerY=window.innerHeight/2;
+const scale=12;
+
+/* STEP 1: create scattered hearts */
+for(let i=0;i<450;i++){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  h.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(h);
+  hearts.push(h);
+}
+
+/* show them */
+setTimeout(()=>{
+  hearts.forEach(h=>h.style.opacity=1);
+},500);
+
+/* STEP 2: move hearts into BIG HEART SHAPE */
+function formHeart(){
+  hearts.forEach((h,i)=>{
+    const t=i/18;
+    const x=16*Math.pow(Math.sin(t),3);
+    const y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+
+    h.style.left=centerX + x*scale + "px";
+    h.style.top=centerY + y*scale + "px";
+  });
+}
+
+/* STEP 3: show text */
+setTimeout(formHeart,3000);
+setTimeout(()=>{
+  document.getElementById("title").style.opacity=1;
+  document.getElementById("counter").style.opacity=1;
+},6000);
+</script>
+
+</body>
+</html>

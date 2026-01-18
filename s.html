@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== BACKGROUND COLOR CHANGE ===== */
+body {
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  text-align: center;
+  animation: bgChange 15s infinite alternate;
+}
+
+@keyframes bgChange {
+  0% { background: radial-gradient(circle, #0b1d3a, #020412); }
+  50% { background: radial-gradient(circle, #2b1055, #000); }
+  100% { background: radial-gradient(circle, #4a148c, #000); }
+}
+
+/* ===== CENTER CONTENT ===== */
+.container {
+  position: absolute;
+  top: 15%;
+  width: 100%;
+  z-index: 5;
+}
+
+h1 {
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* ===== HEART ZONE ===== */
+#heart-zone {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  height: 300px;
+}
+
+/* SMALL HEARTS */
+.small-heart {
+  position: absolute;
+  font-size: 18px;
+  color: pink;
+  animation: moveCenter 3s forwards;
+}
+
+@keyframes moveCenter {
+  to {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+  }
+}
+
+/* BIG HEART */
+#big-heart {
+  font-size: 150px;
+  opacity: 0;
+  animation: showHeart 2s forwards;
+}
+
+@keyframes showHeart {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ===== BALLOONS ===== */
+.balloon {
+  position: absolute;
+  bottom: -100px;
+  font-size: 40px;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>THE WORLD JUST GOT LUCKIER YOU COME IN THIS WORLD 💖</h1>
+  <p>Since My Beautiful Day</p>
+</div>
+
+<div id="heart-zone"></div>
+
+<script>
+const heartZone = document.getElementById("heart-zone");
+
+/* ===== STEP 1: SMALL HEARTS APPEAR ===== */
+function createSmallHearts() {
+  for (let i = 0; i < 40; i++) {
+    const heart = document.createElement("div");
+    heart.className = "small-heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 300 + "px";
+    heart.style.top = Math.random() * 300 + "px";
+    heartZone.appendChild(heart);
+  }
+}
+
+/* ===== STEP 2: BIG HEART ===== */
+function showBigHeart() {
+  heartZone.innerHTML = "";
+  const bigHeart = document.createElement("div");
+  bigHeart.id = "big-heart";
+  bigHeart.innerHTML = "❤️";
+  heartZone.appendChild(bigHeart);
+}
+
+/* ===== STEP 3: BALLOONS ===== */
+function createBalloons() {
+  const balloons = ["🎈", "🎉", "🎀"];
+  setInterval(() => {
+    const balloon = document.createElement("div");
+    balloon.className = "balloon";
+    balloon.innerHTML = balloons[Math.floor(Math.random() * balloons.length)];
+    balloon.style.left = Math.random() * 100 + "vw";
+    balloon.style.animationDuration = Math.random() * 4 + 6 + "s";
+    document.body.appendChild(balloon);
+
+    setTimeout(() => balloon.remove(), 8000);
+  }, 500);
+}
+
+/* ===== TIMING SEQUENCE ===== */
+createSmallHearts();          // hearts appear
+setTimeout(showBigHeart, 3000); // form big heart
+setTimeout(createBalloons, 5500); // balloons start
+</script>
+
+</body>
+</html>
